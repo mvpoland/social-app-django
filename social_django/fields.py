@@ -7,7 +7,7 @@ from django.utils.encoding import force_str
 from social_core.utils import setting_name
 
 if getattr(settings, setting_name('POSTGRES_JSONFIELD'), False):
-    from django.contrib.postgres.fields import JSONField as JSONFieldBase
+    from django.db.models import JSONField as JSONFieldBase
 else:
     JSONFieldBase = models.TextField
 
@@ -58,6 +58,12 @@ class JSONField(JSONFieldBase):
             return json.dumps(value)
         except Exception as err:
             raise ValidationError(str(err))
+
+    # get_prep_value() already returns JSON, so keep Field's implementations,
+    # as Django 3.2's JSONField does. Django 4.2's JSONField would encode the
+    # value a second time and save None as NULL.
+    get_db_prep_value = models.Field.get_db_prep_value
+    get_db_prep_save = models.Field.get_db_prep_save
 
     def value_to_string(self, obj):
         """Return value from object converted to string properly"""
