@@ -25,8 +25,8 @@ setup(
     ],
     long_description_content_type='text/markdown',
     install_requires=[
-        'Django>=3.2',
-        'social-auth-core>=3.3.3',
+        'Django>=3.2,<5.0',
+        'social-auth-core==3.3.3.3',
     ],
     python_requires=">=3.9",
     zip_safe=False
