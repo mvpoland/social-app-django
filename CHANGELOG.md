@@ -5,6 +5,45 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## 3.2.1 - 2026-12-04
+
+### Added
+- Support for Django 4.2 and Python 3.10 and 3.11
+
+### Changed
+- `social-auth-core` is pinned to 3.3.3.3, the release of our fork that supports Django 4.2. 3.2.0
+  required `social-auth-core>=3.3.3`, which pip resolves to upstream's releases on PyPI (4.7.0 on
+  Python 3.9) instead of our fork
+- Django is required to be older than 5.0 (`Django>=3.2,<5.0`); the classifiers list Python 3.9 to
+  3.11 and Django 3.2 and 4.2
+- With `SOCIAL_AUTH_POSTGRES_JSONFIELD`, `JSONField` is based on `django.db.models.JSONField`
+  instead of `django.contrib.postgres.fields.JSONField`, which Django 4.0 removed. Values are
+  stored and read as before, on Django 3.2 and 4.2
+- The app config sets `default_auto_field` to `AutoField`, the type the migrations create, so a
+  project whose `DEFAULT_AUTO_FIELD` is `BigAutoField` gets no migrations for `social_django`, and
+  a project without the setting no `models.W042` warnings
+- The tests run with tox on Python 3.9 to 3.11 and Django 3.2 and 4.2, also on CircleCI
+
+## 3.2.0 - 2026-05-28
+
+### Changed
+- Python 3.9 and Django 3.2 or newer are required. The dependency `social-auth-core==3.3.3.2`
+  became `social-auth-core>=3.3.3`, and `six` is no longer a dependency
+- Removed the code for Python 2 and for Django before 3.2: the `social_django.compat` module, the
+  use of `six` and `default_app_config`. The app config moved from `social_django.config` to
+  `social_django.apps`, where Django 3.2 finds it without `default_app_config`
+- Replaced Django APIs that Django 3.0 and 3.1 deprecated: `url()` with `re_path()`, `urlquote()`
+  with `urllib.parse.quote()`, `force_text()` with `force_str()`
+- The `BaseAuth.__init__` monkey patch is skipped when `social_core` cannot be imported, so that
+  `setup.py` can import the package to read its version
+- `setup.py` has no classifiers and no long description any more
+- CircleCI runs the tests on Python 3.9 and installs packages from AWS CodeArtifact
+
+## 3.1.1 to 3.1.4
+
+Releases of this fork, published only to our package index (upstream went from 3.1.0 to 3.3.0).
+They are not described here.
+
 ## [3.1.0](https://github.com/python-social-auth/social-app-django/releases/tag/3.1.0) - 2018-10-31
 
 ### Changed

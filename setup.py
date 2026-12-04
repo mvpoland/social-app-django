@@ -29,5 +29,17 @@ setup(
         'social-auth-core==3.3.3.3',
     ],
     python_requires=">=3.9",
+    classifiers=[
+        'License :: OSI Approved :: BSD License',
+        'Framework :: Django',
+        'Framework :: Django :: 3.2',
+        'Framework :: Django :: 4.2',
+        'Programming Language :: Python',
+        'Programming Language :: Python :: 3',
+        'Programming Language :: Python :: 3 :: Only',
+        'Programming Language :: Python :: 3.9',
+        'Programming Language :: Python :: 3.10',
+        'Programming Language :: Python :: 3.11',
+    ],
     zip_safe=False
 )
