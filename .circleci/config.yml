@@ -15,21 +15,30 @@ commands:
             aws codeartifact login --tool pip --repository prod --domain mvpl --domain-owner 341238778357 --region eu-central-1
 
 jobs:
-  build_and_test:
+  test:
+    parameters:
+      python:
+        type: string
+      django:
+        type: string
     docker:
-      - image: cimg/python:3.9
+      - image: cimg/python:<< parameters.python >>
     steps:
       - checkout
       - codeartifact_login
       - run:
-          name: install dependencies
-          command: pip install .
+          name: install tox
+          command: python -m pip install "tox>=4.22"
       - run:
           name: run tests
-          command: python manage.py test
+          command: python -m tox run -e py-<< parameters.django >>
 
 workflows:
   test:
     jobs:
-      - build_and_test:
+      - test:
           context: org-global
+          matrix:
+            parameters:
+              python: ["3.9", "3.10", "3.11"]
+              django: ["django32", "django42"]

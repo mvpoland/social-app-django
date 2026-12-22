@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## 3.2.1 - 2026-12-04
+
+### Added
+- Support for Django 4.2 and Python 3.10 and 3.11 (tested with `tox`)
+
+### Changed
+- Pinned `social-auth-core` to 3.3.3.3 and capped Django below 5.0 (`Django>=3.2,<5.0`)
+- Based the PostgreSQL `JSONField` (`SOCIAL_AUTH_POSTGRES_JSONFIELD`) on `django.db.models.JSONField`
+- Set `default_auto_field` to `AutoField` on the app config
+
 ## [3.1.0](https://github.com/python-social-auth/social-app-django/releases/tag/3.1.0) - 2018-10-31
 
 ### Changed
